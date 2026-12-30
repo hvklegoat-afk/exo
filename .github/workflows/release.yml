@@ -1,4 +1,4 @@
-name: Build Exodus Custom IPA
+name: Build Exodus Custom IPA (unsigned)
 
 on:
   workflow_dispatch:
@@ -14,20 +14,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build and inject
-        run: chmod +x build_on_mac.sh && ./build_on_mac.sh
+      - name: Build unsigned patched IPA
+        run: chmod +x build_unsigned.sh && ./build_unsigned.sh
 
-      - name: Upload build artifact
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Exodus-Custom.ipa
-          path: build/ipa/Exodus-Custom.ipa
+          name: Exodus-Custom-unsigned.ipa
+          path: build/ipa/Exodus-Custom-unsigned.ipa
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v26.12.26-custom-${GITHUB_RUN_NUMBER}"
-          gh release create "$TAG" build/ipa/Exodus-Custom.ipa \
-            --title "Exodus Custom balances ${TAG}" \
-            --notes "Patched Exodus v26.12.26 with custom balances settings and paste-address wallet login (Blockchair + Solana RPC). Ad-hoc signed; re-sign with AltStore/Sideloadly or install with TrollStore."
+          TAG="v26.12.26-custom-unsigned-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" build/ipa/Exodus-Custom-unsigned.ipa \
+            --title "Exodus Custom balances (unsigned) ${TAG}" \
+            --notes "Unsigned patched Exodus v26.12.26 with custom balances settings and paste-address wallet login. Sign with your own certificate/signer."
