@@ -1,0 +1,43 @@
+name: Build Exodus Custom IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Sources/**'
+      - 'input/**'
+      - 'patch_ipa.py'
+      - 'entitlements.plist'
+      - 'build_on_mac.sh'
+      - '.github/workflows/release.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer || true
+
+      - name: Build and inject
+        run: chmod +x build_on_mac.sh && ./build_on_mac.sh
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Exodus-Custom.ipa
+          path: build/ipa/Exodus-Custom.ipa
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v26.12.26-custom-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" build/ipa/Exodus-Custom.ipa \
+            --title "Exodus Custom balances ${TAG}" \
+            --notes "Patched Exodus v26.12.26 with custom balances settings and paste-address wallet login (Blockchair + Solana RPC). Ad-hoc signed; re-sign with AltStore/Sideloadly or install with TrollStore."
