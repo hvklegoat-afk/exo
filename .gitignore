@@ -1,0 +1,9 @@
+decoded/
+decoded_ipa/
+work/
+work_resign/
+build/libExodusCustom.dylib
+*.mobileprovision
+*.cer
+*.p12
+.DS_Store

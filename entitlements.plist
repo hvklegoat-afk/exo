@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>application-identifier</key>
+	<string>VK5Q293EVL.exodus-movement.exodus</string>
+	<key>aps-environment</key>
+	<string>production</string>
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:www.exodus.com</string>
+		<string>webcredentials:backup.exodus.io</string>
+		<string>webcredentials:login.exodus.com</string>
+	</array>
+	<key>com.apple.developer.icloud-container-environment</key>
+	<string>Production</string>
+	<key>com.apple.developer.icloud-container-identifiers</key>
+	<array>
+		<string>iCloud.exodus-movement.exodus</string>
+	</array>
+	<key>com.apple.developer.icloud-services</key>
+	<array>
+		<string>CloudDocuments</string>
+	</array>
+	<key>com.apple.developer.in-app-payments</key>
+	<array>
+		<string>merchant.exopay.exodus</string>
+	</array>
+	<key>com.apple.developer.payment-pass-provisioning</key>
+	<true/>
+	<key>com.apple.developer.team-identifier</key>
+	<string>VK5Q293EVL</string>
+	<key>com.apple.developer.ubiquity-container-identifiers</key>
+	<array>
+		<string>iCloud.exodus-movement.exodus</string>
+	</array>
+</dict>
+</plist>
